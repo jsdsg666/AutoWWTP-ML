@@ -31,7 +31,7 @@ Modeling using AutoWWTP-ML
 Examples:
 
 ```powershell
-python run_cli.py -m "Modeling using AutoWWTP-ML. Modeling using AutoWWTP-ML. Build a Linear Regression model to predict effluent chemical oxygen demand concentration, using the WWTP historical operational data located at input\ExampledData.xlsx"
+python run_cli.py -m "Modeling using AutoWWTP-ML. Build a Linear Regression model to predict effluent chemical oxygen demand concentration, using the WWTP historical operational data located at input\ExampledData.xlsx"
 ```
 
 ## Human-in-the-loop
@@ -42,7 +42,7 @@ Human-in-the-loop confirmation is off by default. Turn it on by setting the corr
 $env:AUTOWWTP_HITL_KNOWLEDGE="1"
 $env:AUTOWWTP_HITL_PLAN="1"
 $env:AUTOWWTP_HITL_REPORT="1"
-python run_cli.py -m "Modeling using AutoWWTP-ML. Modeling using AutoWWTP-ML. Build a Linear Regression model to predict effluent chemical oxygen demand concentration, using the WWTP historical operational data located at input\ExampledData.xlsx"
+python run_cli.py -m "Modeling using AutoWWTP-ML. Build a Linear Regression model to predict effluent chemical oxygen demand concentration, using the WWTP historical operational data located at input\ExampledData.xlsx"
 ```
 
 Available switches:

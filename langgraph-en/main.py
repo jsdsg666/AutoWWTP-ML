@@ -33,7 +33,7 @@ def is_modeling_intent(text: str) -> bool:
 
 def expand_task_reference(text: str) -> str:
     """Expand a taskN reference into its task description so agents receive only the requested task."""
-    m = re.search(r"task\s*[/\\]?\s*task?(\d+)(?:\.md)?", text, flags=re.IGNORECASE)
+    m = re.search(r"\btask(?:\s*[/\\]\s*task)?\s*(\d+)(?:\.md)?\b", text, flags=re.IGNORECASE)
     if not m:
         return text
     task_no = int(m.group(1))

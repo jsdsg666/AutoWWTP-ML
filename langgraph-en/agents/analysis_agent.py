@@ -47,8 +47,7 @@ Requirements:
 - Do not mention cross-validation or CV; this workflow uses Train/Val/Test=8:1:1.
 - Return no extra explanations, prefaces, or code fences; output only a JSON object parseable by json.loads.
 - Use standard double-quoted JSON; single quotes are forbidden.
-- If a string needs a newline, use 
-."""
+- If a string needs a newline, use \\n."""
 
 
 def _read_optional_json(p: Path) -> dict:
@@ -198,13 +197,16 @@ def analysis_agent(state: AgentState) -> dict:
     log.append(f"[analysis_agent] Generated {config.GENERATE_REPORT_PY.relative_to(config.BASE_DIR)}")
 
     # Run generate_report.py
+    fatal_error = ""
     try:
         rc, out, err = run_python(config.GENERATE_REPORT_PY, cwd=config.BASE_DIR, timeout=600)
         log.append(f"[analysis_agent] generate_report.py return code {rc}")
         if rc != 0:
             log.append(f"[analysis_agent] stderr tail: {err[-500:]}")
+            fatal_error = f"generate_report.py failed: {err[-500:]}"
     except Exception as e:
         log.append(f"[analysis_agent] Failed to run generate_report.py: {e}")
+        fatal_error = f"generate_report.py execution failed: {e}"
 
     # Verify whether report files were actually generated
     md_exists = config.REPORT_MD_PATH.exists()
@@ -213,13 +215,19 @@ def analysis_agent(state: AgentState) -> dict:
         log.append(f"[analysis_agent] Report generated: {config.REPORT_MD_PATH}")
     else:
         log.append(f"[analysis_agent] [WARN] report.md not generated")
+        fatal_error = fatal_error or "report.md was not generated"
     if pdf_exists:
         log.append(f"[analysis_agent] PDF generated: {config.REPORT_PDF_PATH}")
     else:
         log.append(f"[analysis_agent] [WARN] report.pdf not generated")
+        fatal_error = fatal_error or "report.pdf was not generated"
 
-    return {
+    result = {
         "report_md_path": str(config.REPORT_MD_PATH) if md_exists else "",
         "report_pdf_path": str(config.REPORT_PDF_PATH) if pdf_exists else "",
         "log": log,
     }
+    if fatal_error:
+        result["fatal_error"] = fatal_error
+        result["status"] = "failed"
+    return result
