@@ -1,6 +1,6 @@
 # langgraph-en
 
-AutoWWTP-ML multi-agent CLI adapted from the `codex-cn` protocol.
+AutoWWTP-ML multi-agent.
 
 ## Features
 
@@ -15,7 +15,7 @@ AutoWWTP-ML multi-agent CLI adapted from the `codex-cn` protocol.
 In PowerShell:
 
 ```powershell
-cd F:\wyq\lunwen\lunwen23_AutoWWTP-ML\code\langgraph-en
+cd .\langgraph-en
 $env:KIMI_API_KEY="your_key"
 python run_cli.py
 ```
@@ -31,17 +31,7 @@ Modeling using AutoWWTP-ML
 Examples:
 
 ```powershell
-python run_cli.py -m "Modeling using AutoWWTP-ML. Run task9"
-python run_cli.py -m "Modeling using AutoWWTP-ML. Build a Linear Regression model to predict effluent chemical oxygen demand concentration, using the WWTP historical operational data located at input\ExampledData.xlsx"
-```
-
-Any input without this phrase is handled as normal chat.
-
-Single-run examples:
-
-```powershell
-python run_cli.py -m "Modeling using AutoWWTP-ML. Run task9"
-python run_cli.py -m "Hello, introduce this project"
+python run_cli.py -m "Modeling using AutoWWTP-ML. Modeling using AutoWWTP-ML. Build a Linear Regression model to predict effluent chemical oxygen demand concentration, using the WWTP historical operational data located at input\ExampledData.xlsx"
 ```
 
 ## Human-in-the-loop
@@ -52,7 +42,7 @@ Human-in-the-loop confirmation is off by default. Turn it on by setting the corr
 $env:AUTOWWTP_HITL_KNOWLEDGE="1"
 $env:AUTOWWTP_HITL_PLAN="1"
 $env:AUTOWWTP_HITL_REPORT="1"
-python run_cli.py -m "Modeling using AutoWWTP-ML. Run task9"
+python run_cli.py -m "Modeling using AutoWWTP-ML. Modeling using AutoWWTP-ML. Build a Linear Regression model to predict effluent chemical oxygen demand concentration, using the WWTP historical operational data located at input\ExampledData.xlsx"
 ```
 
 Available switches:
@@ -83,6 +73,6 @@ $env:AUTOWWTP_HITL_REPORT="0"
 ## Directories
 
 - `input/`: input data.
-- `task/`: task files copied from `codex-cn/task` and translated to English.
+- `task/`: task files.
 - `midoutput/`: intermediate artifacts.
 - `output/`: models, figures, and reports.
