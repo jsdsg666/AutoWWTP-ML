@@ -25,7 +25,7 @@ SYSTEM_PROMPT = """You are the PlanAgent of the AutoWWTP-ML system. You only gen
    `## 6. Model Training`
    `## 7. Model Evaluation`
    `## 8. Plot Analysis`
-3. Use Train/Val/Test=8:1:1. Conventional models use random splitting; time-series or sequence models use chronological splitting.
+3. Use Train/Val/Test=8:1:1. Time-series data with a temporal order and intended for future prediction should be split chronologically, whereas conventional data without temporal dependencies and assumed to be independently and identically distributed (i.i.d.) should be split randomly.
 4. Cross-validation is forbidden. Train fits candidate models, Val selects hyperparameters and drives the fixed 5 outer rounds, and Test is evaluated only once at the end.
 5. `## 6. Model Training` must contain this sentence verbatim:
 `Train candidate models on the training set, select hyperparameters on the validation set, and use validation performance as the only model-selection basis for the fixed 5 outer iterations; no fixed R2 pass threshold is set in the outer loop, no early stop is triggered when any round reaches a specified R2, and after all 5 rounds the model with the highest historical val_R2 is selected as the final candidate; the test set is evaluated only once after the final model is determined and never participates in training, tuning, fallback, or outer iteration; this workflow does not use cross-validation.`
